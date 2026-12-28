@@ -1,0 +1,127 @@
+
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>yjjj3 — Generative models & digital health</title><link rel="icon" href="assets/icon.svg"><meta name="description" content="A study of DDIM sampling on MNIST and HealthPal, an iOS app for managing chronic conditions."><meta property="og:type" content="website"><meta property="og:title" content="Generative models &amp; digital health · yjjj3"><meta property="og:description" content="Diffusion sampling experiments and reliable health software for iOS."><meta property="og:url" content="https://yjjj3.github.io/"><meta property="og:image" content="https://yjjj3.github.io/assets/share.png"><meta property="og:image:alt" content="Generative models and digital health · Blue point cloud on a white background">
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:26px}body{margin:0;background:#fcfcfa;color:#131e32;font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;--blue:#2155bd;--rule:#d7dde5}header,main,footer{width:min(1100px,88%);margin:auto}header,nav,footer,.flex,.brand,.links{display:flex;align-items:center}header,footer,.flex{justify-content:space-between}header{height:88px;border-bottom:1px solid var(--rule)}.brand{gap:10px;font-size:22px;letter-spacing:-.7px;font-weight:650}nav{gap:33px;font-size:14px;font-weight:500}a,button,summary{cursor:pointer;color:inherit;text-decoration:none}button{font:inherit;background:none;padding:0;border:0}a:hover,button:hover,summary:hover{color:var(--blue);text-decoration:underline;text-underline-offset:5px}nav button{border-left:1px solid var(--rule);padding-left:25px}svg{vertical-align:middle}.hero{position:relative;display:flex;align-items:center;padding:clamp(68px,7vw,104px) 0;isolation:isolate}.hero div{width:59%}canvas{position:absolute;width:51%;height:auto;right:-3%;z-index:-1}h1,h2,h3{font-family:Georgia,'Times New Roman',serif;font-weight:400;margin:0;line-height:1.08;letter-spacing:-.04em}h1{font-size:clamp(48px,5.9vw,80px);margin:21px 0 23px}em{color:var(--blue)}p{color:#465366;margin:15px 0}.hero p{max-width:480px;width:89%;font-size:18px;line-height:1.62}.tag,figcaption{font:12px/1.55 'SFMono-Regular',Consolas,monospace;letter-spacing:.085em;color:var(--blue)}.tag{text-transform:uppercase}.links{gap:26px;font-size:15px;font-weight:550;margin-top:28px}.links a,.links summary,details a{color:var(--blue)}.flex{border-bottom:1px solid #8f9ba9;padding-bottom:20px}h2{font-size:35px}.flex a,footer{font-size:14px}section{display:grid;grid-template-columns:45% 48%;justify-content:space-between;align-items:center;padding:52px 0;border-bottom:1px solid var(--rule)}h3{font-size:37px;margin-top:12px}.meta{color:#667183;font-size:14px;margin-top:9px}figure{margin:0;text-align:center;min-width:0}img{width:100%;display:block}figcaption{letter-spacing:.015em;color:#5b697d;font-size:11px;margin-top:12px}figure button{display:block;width:100%;cursor:zoom-in}.more{grid-column:1/-1;max-width:740px}details{margin-top:22px}summary{color:var(--blue);font-size:15px;font-weight:550;list-style:none}summary::-webkit-details-marker{display:none}summary:before{content:'+ ';font-family:monospace}details[open] summary:before{content:'− '}footer{padding:30px 0 46px;color:#536077}dialog{width:min(1180px,95vw);border:none;padding:10px;background:white}dialog::backdrop{background:#0b1529ba}dialog form{text-align:right}dialog button{padding:4px 12px}dialog div{overflow:auto;max-height:78vh}dialog img{min-width:880px}html[lang=en] [lang=zh-TW],html[lang=zh-TW] [lang=en]{display:none}html[lang=zh-TW] h1{font-size:clamp(50px,5.6vw,74px);letter-spacing:.01em;line-height:1.25;font-family:'Songti TC','Noto Serif TC',serif}html[lang=zh-TW] h2{font-size:30px}html[lang=zh-TW] p{line-height:1.85} 
+@media(max-width:780px){header{height:70px}nav{gap:15px;font-size:13px}nav button{padding-left:14px}.brand{font-size:19px;gap:5px}.brand svg{width:26px}.hero{display:block;padding:52px 0 24px}.hero div{width:100%}.hero p{font-size:16px;width:100%}canvas{position:relative;width:min(96%,420px);display:block;right:auto;margin:12px auto 0}h1{font-size:clamp(35px,10.8vw,64px);margin:16px 0}.links{margin-top:18px}section{grid-template-columns:100%;padding:35px 0;gap:24px}figure{grid-row:2}.more{margin-top:-24px}h2{font-size:29px}h3{font-size:31px}.flex{padding-bottom:15px}.flex a{font-size:13px}.tag{font-size:11px}nav a:first-child{display:none}html[lang=zh-TW] h1{font-size:11vw}}
+@media(max-width:360px){nav{gap:9px}nav button{padding-left:8px}.flex a{font-size:12px}h2{font-size:26px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+img{height:auto}.knot{position:absolute;width:46%;right:-2%;z-index:-1;mix-blend-mode:multiply}.hero{padding:clamp(48px,5.1vw,76px) 0}.hero p{max-width:535px;font-size:17px}.hero h1{font-size:clamp(43px,5.7vw,78px)}html[lang=zh-TW] em{font-style:normal}.hero .links{margin-top:21px}section{align-items:start;grid-template-columns:47% 47%;padding:44px 0}figure{align-self:center}dl{display:flex;justify-content:space-between;max-width:445px;margin:23px 0 16px;gap:8px}dl div{display:flex;flex-direction:column-reverse;justify-content:end}dd{font:34px/1.25 Georgia,serif;color:#204897;margin:0}dt,small{font-size:13px;line-height:1.4;color:#526076}small{display:block;margin:-5px 0 17px}small a{text-decoration:underline;text-underline-offset:3px}.refs{display:flex;flex-wrap:wrap;gap:6px 19px;font-size:14px;color:var(--blue);font-weight:550}.gallery{display:grid;grid-template-columns:repeat(3,1fr);position:relative}.gallery img{grid-column:1/-1;grid-row:1}.gallery button{grid-row:1;position:relative;font-size:0;border:2px solid transparent}.gallery button:hover,.gallery button:focus-visible{border-color:#79c8ff}.gallery button:nth-child(2){grid-column:1}.gallery button:nth-child(3){grid-column:2}.gallery button:nth-child(4){grid-column:3}
+dialog{width:min(94vw,470px,49vh);padding:0;background:#fff;color:#13223b;border-radius:8px;max-height:94vh;max-width:96vw}dialog form,.controls{display:flex;align-items:center;justify-content:space-between;padding:6px 12px;font-size:14px}dialog button{color:#2155bd;padding:7px}dialog .screen{overflow:hidden;max-height:none;aspect-ratio:960/1512}dialog .screen img{width:300%;min-width:0;max-width:none}.controls{overflow:visible}.more{max-width:780px}summary{padding:6px 0}details{margin-top:12px}details[open] summary:before{content:'− '}nav button{min-height:42px}a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid #175cca;outline-offset:3px}
+@media(max-width:780px){.hero{padding:34px 0 18px}.hero h1{font-size:clamp(34px,10.6vw,62px);margin:12px 0 16px}.hero p{font-size:16px}.hero .links{margin-top:15px}.knot{position:relative;width:min(72%,310px);right:auto;margin:10px auto 0}section{grid-template-columns:100%;padding:30px 0}.tag{letter-spacing:.045em}dt{font-size:12px}dd{font-size:30px}.refs{gap:6px 14px}.more{margin-top:-24px}figure{max-width:560px;width:100%;justify-self:center}html[lang=zh-TW] .hero p{line-height:1.65}dt{max-width:100px}.flex{padding-bottom:12px}figcaption{font-size:11px}}
+@media(max-width:370px){.refs{font-size:13px;gap:6px 10px}dt{font-size:11px}.meta{font-size:12px}.tag{font-size:10px}}
+dialog .screen{background:#132637}dialog .screen img{clip-path:inset(0 66% 0 1.8%)}dialog .screen img[data-p="1"]{clip-path:inset(0 34% 0 34%)}dialog .screen img[data-p="2"]{clip-path:inset(0 1.8% 0 66%)}
+html[lang=zh-TW] .hero h1{font-size:clamp(36px,min(11vw,calc(26px + 3.1vw)),74px)}
+#research dl{max-width:100%;gap:10px;align-items:start}
+#research dt{max-width:none}
+#research dd{white-space:nowrap}
+#research dd i{font:normal .74em Georgia,serif}
+#research small{font-size:13px;line-height:1.55;color:#536175;margin-top:-3px}
+@media(max-width:900px){#research dt{max-width:128px;font-size:12px}#research dl{max-width:470px}}
+@media(max-width:370px){#research dt{font-size:11px;max-width:106px}#research dl{gap:5px}#research dd{font-size:26px}}
+dialog{width:min(94vw,470px,calc((94vh - 110px) / 1.575));width:min(94vw,470px,calc((94dvh - 110px) / 1.575));max-height:94dvh}
+dialog button{min-height:40px;white-space:nowrap}
+dialog form,.controls{padding:6px 9px}
+@media(orientation:landscape) and (max-height:570px){
+ dialog[open]{--photo:min(56vw,58vh);--photo:min(56vw,58dvh);display:grid;width:calc(var(--photo) + 185px);grid-template-columns:var(--photo) 1fr;grid-template-rows:1fr 1fr;align-items:center}
+ dialog .screen{grid-area:1/1/3/2;width:100%}
+ dialog form,dialog .controls{grid-column:2;align-items:center;flex-direction:column;padding:4px;gap:4px}
+ dialog form{flex-direction:column-reverse;align-self:start}
+ dialog form button{align-self:flex-end}
+ dialog .controls{align-self:center}
+ dialog .controls button{width:100%}
+ dialog strong{font-size:16px;text-align:center}
+}
+@media(max-height:330px){dialog form,dialog .controls{gap:0;padding:0}dialog button{min-height:30px;padding:4px}}
+html[lang=en] .hero h1{font-size:clamp(34px,min(10.6vw,calc(37px + 1vw)),45px)}
+@media(min-width:781px){html[lang=en] .hero h1{font-size:clamp(45px,5.7vw,78px)}}
+.demo .film{aspect-ratio:900/325;overflow:hidden;width:100%;position:relative}
+#digits{position:absolute;top:0;left:0;width:900%;height:1000%;max-width:none;transform:translate(-77.77777778%,-80%)}
+.demo figcaption{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:4px}
+#motion{cursor:pointer;width:auto;flex:0 0 auto;text-align:right;color:var(--blue);font:500 13px/1.3 -apple-system,BlinkMacSystemFont,sans-serif;min-height:44px;min-width:60px;padding:0 4px;white-space:nowrap}
+#motion:before{content:'▶';font-size:10px;margin-right:6px}
+#motion.running:before{content:'Ⅱ';font-weight:bold}
+</style>
+<body id="top">
+<header><a href="#top" class="brand"><svg width="33" height="34" viewBox="0 0 34 34" fill="none" stroke="#2155bd" stroke-width="2.1" stroke-linejoin="round"><path d="M2 10 17 2 32 10 17 18Z" fill="#2155bd"/><path d="M2 17 17 25 32 17M2 24 17 32 32 24"/></svg>yjjj3</a><nav><a href="#about"><span lang="en">About</span><span lang="zh-TW">關於</span></a><a href="#research"><span lang="en">Research</span><span lang="zh-TW">研究</span></a><a href="#engineering"><span lang="en">Engineering</span><span lang="zh-TW">工程</span></a><button id="language"><span lang="en">繁中</span><span lang="zh-TW">EN</span></button></nav></header>
+<main><div class="hero" id="about"><div><span class="tag"><span lang="en">Machine learning & software engineering</span><span lang="zh-TW">機器學習與軟體工程</span></span>
+<h1><span lang="en">Generative models<br><em>&amp;</em> digital health.</span><span lang="zh-TW">生成模型<br><em>與</em>數位健康</span></h1>
+<p><span lang="en">I study diffusion models and build AI-assisted health apps. My research interests include sampling efficiency, model evaluation and the reliability of AI outputs.</span><span lang="zh-TW">我研究擴散模型，也開發 AI 輔助健康管理應用。我的研究興趣包括取樣效率、模型評估，以及 AI 輸出資料的可靠性。</span></p>
+<div class="links"><a href="#work"><span lang="en">Selected work</span><span lang="zh-TW">精選作品</span> ↓</a><a href="https://github.com/yjjj3">GitHub ↗</a></div></div><img class="knot" src="assets/knot.webp" width="1200" height="920" alt="" fetchpriority="high"></div>
+<div class="flex" id="work"><h2><span lang="en">Selected work</span><span lang="zh-TW">精選作品</span></h2><a href="https://github.com/yjjj3?tab=repositories"><span lang="en">All repositories</span><span lang="zh-TW">所有儲存庫</span> ↗</a></div>
+<section id="research"><div><span class="tag">01　/　<span lang="en">Research</span><span lang="zh-TW">研究</span></span><h3>DDPM from Scratch</h3><div class="meta">PyTorch　·　MNIST　·　Clean-FID</div>
+<p><span lang="en">How do sampling steps and intermediate clipping affect the quality of images generated by DDIM on MNIST? I trained a U-Net to predict noise using the DDPM objective, then compared three DDIM update rules.</span><span lang="zh-TW">取樣步數與中間裁切策略如何影響 DDIM 在 MNIST 上的生成品質？我採用 DDPM 的訓練目標，讓 U-Net 學習預測影像雜訊，再比較三種 DDIM 更新策略。</span></p>
+<p><span lang="en">Both checkpoints achieved their lowest mean FID at 50 steps without intermediate clipping. At 200 steps with clipping still off, FID rose in all six checkpoint–seed pairs.</span><span lang="zh-TW">在這次比較中，兩組模型權重（Checkpoint A、B）都在取樣 50 步且中途不裁切時得到最低平均 FID。同樣不裁切，改用 200 步後，兩組模型權重各測試三個隨機種子，六組配對的 FID 都上升。</span></p>
+<dl><div><dt><span lang="en">Measurements</span><span lang="zh-TW">可比較的結果</span></dt><dd>54</dd></div><div><dt><span lang="en">DDIM strategies</span><span lang="zh-TW">DDIM 策略</span></dt><dd>3</dd></div><div><dt><span lang="en">Lowest mean FID · Checkpoint B</span><span lang="zh-TW">最低平均 FID <span style="white-space:nowrap">· 模型權重 B</span></span></dt><dd>4.764 <i aria-hidden="true">↓</i></dd></div></dl><small><span lang="en">Lower FID means the generated and reference images have more similar feature distributions.</span><span lang="zh-TW">FID 越低，生成影像與參考影像的特徵分布越接近。</span></small><div class="refs"><span lang="en"><a href="https://github.com/yjjj3/ddpm-from-scratch">GitHub ↗</a></span><span lang="zh-TW"><a href="https://github.com/yjjj3/ddpm-from-scratch/blob/main/README.zh-TW.md">GitHub ↗</a></span><span lang="en"><a href="https://github.com/yjjj3/ddpm-from-scratch#model-architecture">Architecture ↗</a></span><span lang="zh-TW"><a href="https://github.com/yjjj3/ddpm-from-scratch/blob/main/README.zh-TW.md#模型架構">模型架構 ↗</a></span><span lang="en"><a href="https://github.com/yjjj3/ddpm-from-scratch#ablation-results">Experiments ↗</a></span><span lang="zh-TW"><a href="https://github.com/yjjj3/ddpm-from-scratch/blob/main/README.zh-TW.md#消融實驗結果">實驗結果 ↗</a></span></div></div>
+<figure class="demo"><div class="film"><img width="8100" height="3250" id="digits" src="assets/steps.webp" alt="Eight handwritten digits emerging from noise over 1,000 DDPM steps."></div><figcaption><span lang="en">DDPM denoising · 1,000 steps · Checkpoint B</span><span lang="zh-TW">DDPM 去噪過程 · 1,000 步 · 模型權重 B</span><button type="button" aria-controls="digits" id="motion" hidden><span lang="en">Play</span><span lang="zh-TW">播放</span></button></figcaption></figure>
+<div class="more"><details><summary><span lang="en">Experiment design & results</span><span lang="zh-TW">實驗設計與結果</span></summary>
+<p><span lang="en">The animation shows the original DDPM sampler. For the separate DDIM comparison, I tested 20, 50 and 200 steps with three update rules, three random seeds and two checkpoints, giving 54 measurements under shared conditions.</span><span lang="zh-TW">動畫展示原始 DDPM 取樣器。另一組 DDIM 比較實驗採用 20、50、200 步，搭配三種更新策略、三個隨機種子與兩組模型權重，共取得 54 筆可比較的結果。</span></p><p><span lang="en">Each run compared 10,000 generated images with 10,000 padded MNIST test images using Clean-FID.</span><span lang="zh-TW">每次實驗都使用 Clean-FID，比較 10,000 張生成影像與 10,000 張補邊後的 MNIST 測試影像。</span></p>
+<p><span lang="en">Without clipping, mean FID rose from <b>4.878 to 5.447</b> for checkpoint A and from <b>4.764 to 5.208</b> for checkpoint B between 50 and 200 steps.</span><span lang="zh-TW">不裁切時，取樣從 50 步增加到 200 步，模型權重 A 的平均 FID 從 <b>4.878 升至 5.447</b>，模型權重 B 則從 <b>4.764 升至 5.208</b>。</span></p>
+<p><span lang="en">At 200 steps, I compared the two strategies that clip the predicted clean image. Recomputing the noise estimate after clipping reduced mean FID by <b>67.5%</b> for checkpoint A and <b>74.8%</b> for checkpoint B compared with keeping the original noise prediction. These findings apply to the settings tested here.</span><span lang="zh-TW">取樣 200 步時，我進一步比較了兩種裁切策略。兩者都會裁切模型預測的乾淨影像，差別在於如何處理雜訊。與沿用原始雜訊預測相比，裁切後重新估計雜訊使模型權重 A 的平均 FID 降低 <b>67.5%</b>，模型權重 B 降低 <b>74.8%</b>。結論僅限本次測試的設定。</span></p></details></div></section>
+<section id="engineering"><div><span class="tag">02　/　<span lang="en">Engineering</span><span lang="zh-TW">工程</span></span><h3>HealthPal</h3><div class="meta">Flutter　·　Firebase　·　HealthKit</div><p><span lang="en">HealthPal helps people manage chronic conditions by tracking medication, estimating nutrients from meal photos and logging blood pressure on iOS.</span><span lang="zh-TW">HealthPal 是一款慢性病健康管理 iOS App，整合用藥提醒、AI 餐點營養估算與血壓追蹤。</span></p>
+<p><span lang="en"><b>Capstone team lead.</b> I designed the app architecture, integrated the Firebase backend, and implemented food recognition and nutrient estimation from meal photos.</span><span lang="zh-TW"><b>畢業專題組長</b>　我負責 App 架構設計、Firebase 後端整合，並開發從餐點照片辨識食物與估算營養成分的功能。</span></p>
+<p><span lang="en"><b>Independent work after graduation.</b> I added prescription label recognition and used HealthKit to import OMRON readings from Apple Health.</span><span lang="zh-TW"><b>畢業後獨立開發</b>　我加入藥袋辨識功能，並透過 HealthKit 從 Apple 健康匯入 OMRON 血壓量測紀錄。</span></p>
+<dl><div><dt><span lang="en">Tests passed</span><span lang="zh-TW">自動化測試通過</span></dt><dd>348</dd></div><div><dt><span lang="en">iPhone workflows</span><span lang="zh-TW">實機驗證流程</span></dt><dd>7</dd></div><div><dt><span lang="en">Build verified</span><span lang="zh-TW">原生建置通過</span></dt><dd>iOS</dd></div></dl><small><a href="https://github.com/yjjj3/HealthPal/actions/runs/52189828127">CI · be0db18 ↗</a>　<span lang="en">1 skipped · 0 failed</span><span lang="zh-TW">1 項跳過 · 0 項失敗</span></small><div class="refs"><span lang="en"><a href="https://github.com/yjjj3/HealthPal">GitHub ↗</a></span><span lang="zh-TW"><a href="https://github.com/yjjj3/HealthPal/blob/main/README.zh-TW.md">GitHub ↗</a></span><span lang="en"><a href="https://github.com/yjjj3/HealthPal#system-architecture">System design ↗</a></span><span lang="zh-TW"><a href="https://github.com/yjjj3/HealthPal/blob/main/README.zh-TW.md#系統架構">系統架構 ↗</a></span><span lang="en"><a href="https://github.com/yjjj3/HealthPal#research-and-evaluation">Evaluation ↗</a></span><span lang="zh-TW"><a href="https://github.com/yjjj3/HealthPal/blob/main/README.zh-TW.md#研究與評估">研究評估 ↗</a></span></div></div>
+<figure><div class="gallery"><img width="2880" height="1512" id="app" loading="lazy" alt="HealthPal screens with personal details masked" src="assets/en.png"><button data-n="0"><span lang="en">Enlarge prescription scan</span><span lang="zh-TW">放大藥袋辨識</span></button><button data-n="1"><span lang="en">Enlarge meal analysis</span><span lang="zh-TW">放大餐點分析</span></button><button data-n="2"><span lang="en">Enlarge blood pressure log</span><span lang="zh-TW">放大血壓紀錄</span></button></div><figcaption><span lang="en">Select a screen to enlarge · Personal data masked</span><span lang="zh-TW">點選任一畫面放大 · 個人資料已遮蔽</span></figcaption></figure>
+<div class="more"><details><summary><span lang="en">Data reliability & testing</span><span lang="zh-TW">資料可靠性與測試</span></summary>
+<p><span lang="en">I used MockClient to simulate API responses for 16 synthetic text cases. The app preserved 349 of 350 expected fields. In case S03, the parser copied the English drug name into a field the reference left unknown. The prompt also allows this fallback. A separate display name would preserve the missing value.</span><span lang="zh-TW">我用 MockClient 模擬 16 個合成文字案例的 API 回應。App 解析後，350 個欄位中有 349 個符合標準答案。案例 S03 的解析器將英文藥名填入原應未知的欄位。提示詞也允許這種補值。若將顯示名稱與原始欄位分開，便能保留未知值。</span></p>
+<p><span lang="en">This offline test measured data transformation only. It did not call a model or evaluate image recognition accuracy.</span><span lang="zh-TW">這項離線測試只檢查資料轉換過程，沒有呼叫模型，也無法衡量影像辨識準確率。</span></p>
+<p><span lang="en">I manually verified seven workflows on iPhone. Separately, Ubuntu ran four automated test suites, and macOS built the unsigned app and verified the embedded widget.</span><span lang="zh-TW">我在 iPhone 手動驗證了七項流程。另由 Ubuntu 執行四組自動化測試，macOS 完成免簽署建置並確認 Widget 已嵌入 App。</span></p><a href="https://github.com/yjjj3/HealthPal/actions/runs/52189828127"><span lang="en">Ubuntu tests & macOS build log</span><span lang="zh-TW">Ubuntu 測試與 macOS 建置紀錄</span> ↗</a></details></div></section>
+</main><footer><a href="https://github.com/yjjj3">github.com/yjjj3 ↗</a><a href="#top"><span lang="en">Back to top</span><span lang="zh-TW">回到頁首</span> ↑</a></footer>
+<dialog aria-labelledby="caption"><form method="dialog"><strong id="caption"></strong><button><span lang="en">Close</span><span lang="zh-TW">關閉</span> ×</button></form><div class="screen"><img alt=""></div><div class="controls"><button id="prev">← <span lang="en">Previous</span><span lang="zh-TW">上一張</span></button><span id="num"></span><button id="next"><span lang="en">Next</span><span lang="zh-TW">下一張</span> →</button></div></dialog>
+<style>.source{color:var(--blue);font-weight:550;font-size:15px}</style>
+<script>
+const $=s=>document.querySelector(s), root=document.documentElement, pic=$('#app'),modal=$('dialog')
+let zh=false;let current=0
+const captions=[['Prescription scan','Meal analysis','Blood pressure log'],['藥袋辨識','餐點分析','血壓紀錄']]
+function language(v){
+ zh=v;root.lang=v?'zh-TW':'en'
+ pic.src=v?'assets/zh.png':'assets/en.png'
+ pic.alt=v?'已遮蔽個人資料的藥袋辨識、餐點分析與血壓紀錄畫面':'Prescription scan, meal analysis and blood pressure log with personal data masked.'
+ $('#digits').alt=v?'經過 1,000 步 DDPM 去噪，雜訊逐漸生成八個手寫數字。':'Eight handwritten digits emerging from noise over 1,000 DDPM steps.'
+ document.title=v?'yjjj3 — 生成模型與數位健康':'yjjj3 — Generative models & digital health'
+ try{localStorage.setItem('academic-v2-lang',root.lang)}catch{}
+}
+let initial=false
+try{initial=localStorage.getItem('academic-v2-lang')==='zh-TW'}catch{}
+language(initial)
+$('#language').onclick=()=>language(!zh)
+function show(n){
+ current=(n+3)%3
+ const img=modal.querySelector('img')
+ img.src=pic.src;img.dataset.p=current;img.style.transform='translateX('+([ -1.55,-100/3,-65.12 ][current])+'%)'
+ img.alt=$('#caption').textContent=captions[Number(zh)][current]
+ $('#num').textContent=(current+1)+' / 3'
+}
+document.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{show(+b.dataset.n);modal.showModal()})
+$('#prev').onclick=()=>show(current-1)
+$('#next').onclick=()=>show(current+1)
+modal.onkeydown=e=>{if(e.key==='ArrowLeft')show(current-1);if(e.key==='ArrowRight')show(current+1)}
+modal.onclick=e=>{if(e.target===modal)modal.close()}
+const film=$('#digits'), control=$('#motion'), reduce=matchMedia('(prefers-reduced-motion: reduce)')
+const durations=[80, 90, 80, 80, 90, 80, 80, 90, 80, 80, 90, 80, 80, 90, 80, 80, 90, 80, 80, 90, 80, 80, 90, 80, 80, 90, 80, 80, 90, 80, 80, 90, 80, 80, 90, 80, 80, 90, 80, 80, 90, 80, 80, 90, 80, 80, 90, 80, 80, 90, 80, 80, 90, 80, 80, 90, 80, 80, 90, 80, 80, 90, 80, 80, 90, 80, 80, 90, 80, 80, 90, 80, 80, 90, 80, 80, 90, 80, 80, 90, 80, 80, 90, 80, 80, 90, 80, 80, 80]
+let frame=88, timer, running=false, visible=false
+function paint(){
+ film.style.transform='translate('+(-100*(frame%9)/9)+'%,'+(-10*Math.floor(frame/9))+'%)'
+}
+function schedule(){
+ clearTimeout(timer)
+ if(running && visible && !document.hidden)timer=setTimeout(()=>{frame=(frame+1)%durations.length;paint();schedule()},durations[frame])
+}
+function play(on){
+ running=on
+ control.classList.toggle('running',on)
+ control.children[0].textContent=on?'Pause':'Play'
+ control.children[1].textContent=on?'暫停':'播放'
+ schedule()
+}
+function preference(){frame=reduce.matches?88:0;paint();play(!reduce.matches)}
+control.onclick=()=>play(!running)
+control.hidden=false
+new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;schedule()}).observe(film.parentElement)
+document.addEventListener('visibilitychange',schedule)
+reduce.addEventListener('change',preference)
+preference()
+let start
+modal.ontouchstart=e=>start=e.touches[0].clientX
+modal.ontouchend=e=>{let dx=e.changedTouches[0].clientX-start;if(Math.abs(dx)>50)show(current-Math.sign(dx))}
+</script></body></html>
